@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My ASCII Portrait — Full</title>
+  <link rel="prefetch" href="index.html">
+  <link rel="prefetch" href="script.js">
+  <style>
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background: #000;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    canvas.portrait-full {
+      display: block;
+      width: min(100vw, calc(97vh * 700 / 1008));
+      height: auto;
+      touch-action: none;
+    }
+
+    canvas.portrait-full.zoom {
+      width: min(100vw, 900px);
+    }
+
+    .next-btn {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 10;
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(16, 16, 18, 0.72);
+      color: #e2e2e2;
+      font: inherit;
+      font-size: 12px;
+      line-height: 1;
+      padding: 8px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      opacity: 0.45;
+      transition: opacity 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .next-btn:hover,
+    .next-btn:focus-visible {
+      opacity: 0.96;
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.45);
+      color: #fff;
+    }
+  </style>
+  <script src="portrait.js" defer></script>
+  <script src="full.js" defer></script>
+</head>
+<body>
+  <canvas id="c" class="portrait-full" width="700" height="1008"></canvas>
+  <a id="next-view" class="next-btn" href="index.html#quick" aria-label="Close-up portrait view">Next ›</a>
+</body>
+</html>
